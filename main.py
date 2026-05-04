@@ -1,9 +1,11 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from circleshape import CircleShape #to enable access to collides_with
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -33,6 +35,11 @@ def main():
             if event.type == pygame.QUIT:
                 return
         updatable.update(dt) # this checks for updates to everything in the updatable group
+        for asteroid in asteroids:
+            if asteroid.collides_with(player): #what to do when asteroid collides with player
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         screen.fill("black") #this is the start of drawing (rendering)
         for object in drawable: # this loops over each object in the drawable group and calls draw() on each
             object.draw(screen)
