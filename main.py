@@ -14,6 +14,11 @@ def main():
     dt = 0
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
     player = Player(x, y) # instantiate a Player object
 
     while True:
@@ -21,11 +26,11 @@ def main():
         for event in pygame.event.get(): # Input (events are handled here)
             if event.type == pygame.QUIT:
                 return
-        player.update(dt) # this checks for updates to the player's position
+        updatable.update(dt) # this checks for updates to everything in the updatable group
         screen.fill("black") #this is the start of drawing (rendering)
-        player.draw(screen)
+        for object in drawable: # this loops over each object in the drawable group and calls draw() on each
+            object.draw(screen)
         pygame.display.flip()
-        fps_clock.tick(60)
         dt = fps_clock.tick(60)/1000
 
     
