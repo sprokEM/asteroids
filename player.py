@@ -1,6 +1,6 @@
 import pygame # because draw method uses it
 from circleshape import CircleShape # because Player class uses this
-from constants import PLAYER_RADIUS, LINE_WIDTH, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_TURN_SPEED
+from constants import PLAYER_RADIUS, LINE_WIDTH, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_TURN_SPEED, PLAYER_SPEED
 
 class Player(CircleShape): #The Player is a specialized type of CircleShape.
     def __init__(self, x, y):
@@ -20,7 +20,7 @@ class Player(CircleShape): #The Player is a specialized type of CircleShape.
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
     
-    def rotate(self, dt):
+    def rotate(self, dt): # returns a new vector, does not modify the original
         self.rotation += (PLAYER_TURN_SPEED * dt)
     
     def update(self, dt):
@@ -30,6 +30,16 @@ class Player(CircleShape): #The Player is a specialized type of CircleShape.
             self.rotate(-dt)
         if keys[pygame.K_d]:
             self.rotate(dt)
+        if keys[pygame.K_w]:
+            self.move(dt)
+        if keys[pygame.K_s]:
+            self.move(-dt)
+    
+    def move(self, dt):
+        unit_vector = pygame.Vector2(0, 1) # draws unit vector pointing straight down from (0, 0) to (0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation) # rotates vector by player's rotation
+        rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt # calculates the distance player should move, and sets as vector
+        self.position += rotated_with_speed_vector # adds vector to player's position to move player
 
 
     
