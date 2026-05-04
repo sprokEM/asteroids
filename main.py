@@ -18,10 +18,11 @@ def main():
 
     while True:
         log_state()
-        for event in pygame.event.get():
+        for event in pygame.event.get(): # Input (events are handled here)
             if event.type == pygame.QUIT:
                 return
-        screen.fill("black")
+        player.update(dt) # this checks for updates to the player's position
+        screen.fill("black") #this is the start of drawing (rendering)
         player.draw(screen)
         pygame.display.flip()
         fps_clock.tick(60)
