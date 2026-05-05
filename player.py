@@ -1,13 +1,13 @@
 import pygame # because draw method uses it
 from circleshape import CircleShape # because Player class uses this
-from constants import PLAYER_RADIUS, LINE_WIDTH, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED, SHOT_RADIUS
+from constants import PLAYER_RADIUS, LINE_WIDTH, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED, SHOT_RADIUS, PLAYER_SHOOT_COOLDOWN_SECONDS
 from shot import Shot
 
 class Player(CircleShape): #The Player is a specialized type of CircleShape.
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0 # self prefix makes rotation into an attribute that can be accessed by other methods later
-
+        self.shot_cooldown_timer = 0
 
     # in the Player class
     def triangle(self):
@@ -25,6 +25,8 @@ class Player(CircleShape): #The Player is a specialized type of CircleShape.
         self.rotation += (PLAYER_TURN_SPEED * dt)
     
     def update(self, dt):
+        self.shot_cooldown_timer -= dt
+
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
@@ -46,6 +48,9 @@ class Player(CircleShape): #The Player is a specialized type of CircleShape.
         self.position += rotated_with_speed_vector # adds vector to player's position to move player
 
     def shoot(self):
+        while self.shot_cooldown_timer > 0:
+            return # prevent player from shooting by exiting function early
+        self.shot_cooldown_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
         shot = Shot(self.position[0], self.position[1], SHOT_RADIUS) # create new Shot at current position of player
         # this section sets shot's .velocity attribute
         shot_vector = pygame.Vector2(0,1) # creates a shot_vector
