@@ -46,8 +46,8 @@ def main():
             for shot in shots:
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
-                    shot.kill()
-                    asteroid.kill()
+                    shot.kill() # for future, should shot disappear before asteroid disappears?
+                    asteroid.split()
         screen.fill("black") #this is the start of drawing (rendering)
         for object in drawable: # this loops over each object in the drawable group and calls draw() on each
             object.draw(screen)
