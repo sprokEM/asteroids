@@ -1,6 +1,7 @@
 import pygame # because draw method uses it
 from circleshape import CircleShape # because Player class uses this
-from constants import PLAYER_RADIUS, LINE_WIDTH, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_TURN_SPEED, PLAYER_SPEED
+from constants import PLAYER_RADIUS, LINE_WIDTH, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED, SHOT_RADIUS
+from shot import Shot
 
 class Player(CircleShape): #The Player is a specialized type of CircleShape.
     def __init__(self, x, y):
@@ -34,12 +35,23 @@ class Player(CircleShape): #The Player is a specialized type of CircleShape.
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        
+        if keys[pygame.K_SPACE]:
+            self.shoot()
     
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1) # draws unit vector pointing straight down from (0, 0) to (0, 1)
         rotated_vector = unit_vector.rotate(self.rotation) # rotates vector by player's rotation
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt # calculates the distance player should move, and sets as vector
         self.position += rotated_with_speed_vector # adds vector to player's position to move player
+
+    def shoot(self):
+        shot = Shot(self.position[0], self.position[1], SHOT_RADIUS) # create new Shot at current position of player
+        # this section sets shot's .velocity attribute
+        shot_vector = pygame.Vector2(0,1) # creates a shot_vector
+        rotated_shot_vector = shot_vector.rotate(self.rotation) # rotates shot_vector to direction player is facing
+        rotated_shot_with_speed_vector = rotated_shot_vector * PLAYER_SHOOT_SPEED # scales up vector movement by multiplying with player's shoot speed to make rotated shot vector move faster
+        shot.velocity += rotated_shot_with_speed_vector # this is the shot's .velocity attribute
 
 
     
